@@ -1,0 +1,325 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     12318,        317]
+NotebookOptionsPosition[     11338,        293]
+NotebookOutlinePosition[     11730,        309]
+CellTagsIndexPosition[     11687,        306]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "===", "===", "===", "===", "==="}], "*)"}], 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"Matrix", " ", "Logic"}], "-", 
+    RowBox[{"EXPERT", " ", "GROUND", " ", "TRUTH", " ", "CALIBRATION"}]}], 
+   " ", "*)"}], 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "===", "===", "===", "===", "==="}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<--- Initializing ACH Logic Engine (Expert Calibration) \
+---\>\"", "]"}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+      "1.", " ", "Define", " ", "the", " ", "Math", " ", "based", " ", "on", " ",
+        "Beebe"}], "&"}], " ", "Pherson"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Only", " ", "Inconsistencies", " ", 
+       RowBox[{"count", ".", "I"}]}], "=", 
+      RowBox[{"-", "1"}]}], ",", 
+     RowBox[{"II", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2."}], " ", "Everything", " ", "else"}], "=", 
+       "0."}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"scoreMap", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"\"\<I\>\"", "->", 
+        RowBox[{"-", "1"}]}], ",", 
+       RowBox[{"\"\<II\>\"", "->", 
+        RowBox[{"-", "2"}]}], ",", 
+       RowBox[{"\"\<C\>\"", "->", "0"}], ",", 
+       RowBox[{"\"\<CC\>\"", "->", "0"}], ",", 
+       RowBox[{"\"\<N\>\"", "->", "0"}], ",", 
+       RowBox[{"\"\<NA\>\"", "->", "0"}]}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"2.", " ", "Set", " ", "Up", " ", "the", " ", "Variables", " ", 
+     RowBox[{"(", 
+      RowBox[{
+      "From", " ", "the", " ", "Textbook", " ", "Answer", " ", "Key"}], 
+      ")"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"hypothesesList", "=", 
+     RowBox[{"{", 
+      RowBox[{"\"\<H4: Navajos Succumb to New Pathogen\>\"", 
+       ",", "\"\<H2: Exposure to Toxic Substance\>\"", 
+       ",", "\"\<H3: Navajos Target of Hate Crime\>\"", 
+       ",", "\"\<H1: Virulent Common Flu Virus\>\""}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"evidenceList", "=", 
+     RowBox[{"{", 
+      RowBox[{"\"\<E6: Tests for common flu and bacterial agents are negative\
+\>\"", ",", "\"\<E11: Victims had abdominal/back pain with low blood platelet \
+counts\>\"", ",", "\"\<E7: Some people treated with antibiotics recovered\>\"",
+        ",", "\"\<E16: No reporting of anti-Navajo rhetoric on internet\>\"", 
+       ",", "\"\<E10: Surveys show not all had visited the same places\>\"", 
+       ",", "\"\<E12: Many symptoms consistent with presence of toxic \
+substance\>\"", ",", "\"\<E4: Young, healthy adults dying\>\"", 
+       ",", "\"\<E3: Almost all victims are Navajos\>\"", 
+       ",", "\"\<E2: Medical personnel are not becoming infected\>\"", 
+       ",", "\"\<E1: Victims have flu-like symptoms with quick progression to \
+respiratory distress...\>\"", 
+       ",", "\"\<E15: Recent wet winters and 10-fold increase in rodent \
+population\>\"", 
+       ",", "\"\<E14: Powerful disease linked to wet winters and increased \
+rodents\>\"", 
+       ",", "\"\<E13: Many died suddenly of similar powerful disease in 1918 \
+& 1933\>\"", ",", "\"\<E9: Most patients live in Four Corners area\>\"", 
+       ",", "\"\<E8: Ft. Wingate munitions storage and demo facility nearby\>\
+\"", ",", "\"\<E5: High mortality rate\>\""}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"3.", " ", "The", " ", "Assessment", " ", "Matrix", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"Rows", "=", "Evidence"}], ",", 
+       RowBox[{"Columns", "=", "Hypotheses"}]}], ")"}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Transcribed", " ", "exactly", " ", "from", " ", "Figure", " ", "9.4", " ",
+      "in", " ", "the", " ", "textbook"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"expertMatrix", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"\"\<C\>\"", ",", "\"\<I\>\"", ",", "\"\<I\>\"", 
+         ",", "\"\<II\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E6", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<CC\>\"", ",", "\"\<I\>\"", ",", "\"\<I\>\"", 
+         ",", "\"\<I\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E11", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<I\>\"", ",", "\"\<N\>\"", ",", "\"\<I\>\"", 
+         ",", "\"\<I\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E7", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<NA\>\"", ",", "\"\<N\>\"", ",", "\"\<II\>\"", 
+         ",", "\"\<NA\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E16", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<N\>\"", ",", "\"\<I\>\"", ",", "\"\<N\>\"", 
+         ",", "\"\<I\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E10", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<N\>\"", ",", "\"\<CC\>\"", ",", "\"\<C\>\"", 
+         ",", "\"\<I\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E12", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<C\>\"", ",", "\"\<C\>\"", ",", "\"\<C\>\"", 
+         ",", "\"\<I\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E4", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<C\>\"", ",", "\"\<C\>\"", ",", "\"\<CC\>\"", 
+         ",", "\"\<I\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E3", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<C\>\"", ",", "\"\<C\>\"", ",", "\"\<C\>\"", 
+         ",", "\"\<I\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E2", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<C\>\"", ",", "\"\<C\>\"", ",", "\"\<C\>\"", 
+         ",", "\"\<I\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E1", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<C\>\"", ",", "\"\<NA\>\"", ",", "\"\<NA\>\"", 
+         ",", "\"\<N\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E15", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<C\>\"", ",", "\"\<NA\>\"", ",", "\"\<NA\>\"", 
+         ",", "\"\<N\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E14", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<C\>\"", ",", "\"\<NA\>\"", ",", "\"\<NA\>\"", 
+         ",", "\"\<N\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E13", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<C\>\"", ",", "\"\<C\>\"", ",", "\"\<C\>\"", 
+         ",", "\"\<C\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E9", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<N\>\"", ",", "\"\<CC\>\"", ",", "\"\<C\>\"", 
+         ",", "\"\<NA\>\""}], "}"}], ",", 
+       RowBox[{"(*", "E8", "*)"}], 
+       RowBox[{"{", 
+        RowBox[{"\"\<C\>\"", ",", "\"\<C\>\"", ",", "\"\<C\>\"", 
+         ",", "\"\<C\>\""}], "}"}]}], "    ", 
+      RowBox[{"(*", "E5", "*)"}], "}"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"4.", " ", "The", " ", "Computation"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"numericMatrix", "=", 
+     RowBox[{"expertMatrix", "/.", " ", "scoreMap"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"hypothesisScores", "=", 
+     RowBox[{"Total", "[", "numericMatrix", "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"5.", " ", "The", " ", "Output", " ", "Verification"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<\\n=== EXPERT MATRIX RESULTS CALIBRATION ===\>\"", 
+     "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"MapThread", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Print", "[", 
+        RowBox[{"#1", ",", "\"\< -> Calculated Score: \>\"", ",", "#2"}], 
+        "]"}], "&"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"hypothesesList", ",", "hypothesisScores"}], "}"}]}], "]"}], 
+    ";"}]}]}]], "Input",
+ CellChangeTimes->{{3.9812051215895367`*^9, 3.98120512159269*^9}, 
+   3.9812066999344378`*^9, {3.98120718051591*^9, 3.981207181703064*^9}, {
+   3.981207647507455*^9, 
+   3.9812076535901423`*^9}},ExpressionUUID->"698c5062-5bc7-499c-9e56-\
+5bb680d9b0a3"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"--- Initializing ACH Logic Engine (Expert Calibration) \
+---\"\>"], "Print",
+ CellChangeTimes->{3.981205154735528*^9, 3.981206705900387*^9, 
+  3.981207183469592*^9},
+ CellLabel->
+  "During evaluation of \
+In[52]:=",ExpressionUUID->"b99f49e3-3734-409c-83dc-76071514f163"],
+
+Cell[BoxData["\<\"\\n=== EXPERT MATRIX RESULTS CALIBRATION ===\"\>"], "Print",
+ CellChangeTimes->{3.981205154735528*^9, 3.981206705900387*^9, 
+  3.9812071834707727`*^9},
+ CellLabel->
+  "During evaluation of \
+In[52]:=",ExpressionUUID->"1fe17063-3756-4add-82c5-1c8eeff366de"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"H4: Navajos Succumb to New Pathogen\"\>", 
+   "\[InvisibleSpace]", "\<\" -> Calculated Score: \"\>", "\[InvisibleSpace]", 
+   RowBox[{"-", "1"}]}],
+  SequenceForm[
+  "H4: Navajos Succumb to New Pathogen", " -> Calculated Score: ", -1],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.981205154735528*^9, 3.981206705900387*^9, 
+  3.981207183471537*^9},
+ CellLabel->
+  "During evaluation of \
+In[52]:=",ExpressionUUID->"8988c5e6-efd6-458c-b2db-4271a6761b12"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"H2: Exposure to Toxic Substance\"\>", 
+   "\[InvisibleSpace]", "\<\" -> Calculated Score: \"\>", "\[InvisibleSpace]", 
+   RowBox[{"-", "3"}]}],
+  SequenceForm[
+  "H2: Exposure to Toxic Substance", " -> Calculated Score: ", -3],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.981205154735528*^9, 3.981206705900387*^9, 
+  3.981207183471951*^9},
+ CellLabel->
+  "During evaluation of \
+In[52]:=",ExpressionUUID->"26303b83-729c-429c-ae91-8c3d502f0d26"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"H3: Navajos Target of Hate Crime\"\>", 
+   "\[InvisibleSpace]", "\<\" -> Calculated Score: \"\>", "\[InvisibleSpace]", 
+   RowBox[{"-", "5"}]}],
+  SequenceForm[
+  "H3: Navajos Target of Hate Crime", " -> Calculated Score: ", -5],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.981205154735528*^9, 3.981206705900387*^9, 
+  3.9812071834723577`*^9},
+ CellLabel->
+  "During evaluation of \
+In[52]:=",ExpressionUUID->"79230dcc-93e2-4cf8-944a-d35fded8a9e8"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"H1: Virulent Common Flu Virus\"\>", 
+   "\[InvisibleSpace]", "\<\" -> Calculated Score: \"\>", "\[InvisibleSpace]", 
+   RowBox[{"-", "10"}]}],
+  SequenceForm["H1: Virulent Common Flu Virus", " -> Calculated Score: ", -10],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.981205154735528*^9, 3.981206705900387*^9, 
+  3.9812071834727507`*^9},
+ CellLabel->
+  "During evaluation of \
+In[52]:=",ExpressionUUID->"7474a71d-5ef3-4879-bff3-61673eeb2a24"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{808, 679},
+WindowMargins->{{12, Automatic}, {Automatic, 24}},
+FrontEndVersion->"14.3 for Mac OS X ARM (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"4ad17c12-0890-4425-997b-b3c818110fa2"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 8123, 195, 968, "Input",ExpressionUUID->"698c5062-5bc7-499c-9e56-5bb680d9b0a3"],
+Cell[CellGroupData[{
+Cell[8724, 221, 288, 6, 23, "Print",ExpressionUUID->"b99f49e3-3734-409c-83dc-76071514f163"],
+Cell[9015, 229, 274, 5, 41, "Print",ExpressionUUID->"1fe17063-3756-4add-82c5-1c8eeff366de"],
+Cell[9292, 236, 508, 12, 23, "Print",ExpressionUUID->"8988c5e6-efd6-458c-b2db-4271a6761b12"],
+Cell[9803, 250, 500, 12, 23, "Print",ExpressionUUID->"26303b83-729c-429c-ae91-8c3d502f0d26"],
+Cell[10306, 264, 504, 12, 23, "Print",ExpressionUUID->"79230dcc-93e2-4cf8-944a-d35fded8a9e8"],
+Cell[10813, 278, 497, 11, 23, "Print",ExpressionUUID->"7474a71d-5ef3-4879-bff3-61673eeb2a24"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
